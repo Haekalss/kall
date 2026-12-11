@@ -365,10 +365,10 @@ function PixelatedPhoto({ src, alt }) {
 // Pure Animated Steaming Coffee Mug Decoration (Zero Text)
 function HeroCoffeeDecoration() {
   return (
-    <div className="py-1 flex items-center justify-start">
+    <div className="py-0.5 sm:py-1 flex items-center justify-start">
       <svg
         viewBox="0 0 220 96"
-        className="w-56 h-24 bg-[#F4F4F0] border-2 border-[#000000] shadow-[4px_4px_0_#000000]"
+        className="w-40 h-[68px] sm:w-56 sm:h-24 bg-[#F4F4F0] border-2 border-[#000000] shadow-[3px_3px_0_#000000] sm:shadow-[4px_4px_0_#000000]"
         aria-hidden="true"
       >
         <line x1="0" y1="76" x2="220" y2="76" stroke="#000000" strokeWidth="2" />
@@ -402,17 +402,17 @@ function SkillLogo({ logo, name, code }) {
   const [imgErr, setImgErr] = useState(false);
 
   return (
-    <span className="w-8 h-8 border-2 border-[#000000] bg-white flex items-center justify-center p-1 shrink-0">
+    <span className="w-6 h-6 sm:w-8 sm:h-8 border-2 border-[#000000] bg-white flex items-center justify-center p-0.5 sm:p-1 shrink-0">
       {!imgErr && logo ? (
         <img
           src={logo}
           alt={`${name} logo`}
           loading="lazy"
           onError={() => setImgErr(true)}
-          className="w-5 h-5 object-contain"
+          className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
         />
       ) : (
-        <span className="font-mono text-[10px] font-bold">{code}</span>
+        <span className="font-mono text-[9px] sm:text-[10px] font-bold">{code}</span>
       )}
     </span>
   );
@@ -504,13 +504,28 @@ function GitHubContributionGraph({ username }) {
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 border-b-[3px] border-[#000000]">
-      {/* Left 3 Cols: Signal Orange Summary Panel */}
-      <div className="lg:col-span-3 bg-[#FF4D00] text-[#FFFFFF] p-6 sm:p-7 lg:border-r-[3px] border-b-[3px] lg:border-b-0 border-[#000000] flex flex-col justify-between space-y-4">
+      {/* MOBILE COMPACT HEADER + MATRIX (< sm) */}
+      <div className="sm:hidden bg-[#FF4D00] text-[#FFFFFF] px-3 py-2 border-b-2 border-[#000000] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="font-mono text-[9px] font-bold bg-[#000000] text-[#FACC15] px-1.5 py-0.5 shrink-0">
+            ● LIVE
+          </span>
+          <span className="font-display font-extrabold text-xs uppercase truncate">
+            GITHUB ACTIVITY
+          </span>
+        </div>
+        <div className="bg-[#FFFFFF] text-[#000000] border-2 border-[#000000] px-2 py-0.5 font-mono text-[10px] font-bold shrink-0">
+          {calendar ? `${calendar.total} commits • ${calendar.activeDays}d` : "Syncing..."}
+        </div>
+      </div>
+
+      {/* DESKTOP / TABLET Left 3 Cols: Signal Orange Summary Panel (sm+) */}
+      <div className="hidden sm:flex lg:col-span-3 bg-[#FF4D00] text-[#FFFFFF] p-7 lg:border-r-[3px] border-b-[3px] lg:border-b-0 border-[#000000] flex-col justify-between space-y-4">
         <div className="space-y-1.5">
           <span className="font-mono text-[10px] font-bold uppercase tracking-wider bg-[#000000] text-[#FACC15] border-2 border-[#000000] px-2 py-0.5 inline-block">
             ● LIVE GITHUB SYNC
           </span>
-          <h2 className="font-display font-extrabold text-xl sm:text-2xl uppercase pt-1 text-[#FFFFFF]">
+          <h2 className="font-display font-extrabold text-2xl uppercase pt-1 text-[#FFFFFF]">
             CODING ACTIVITY
           </h2>
         </div>
@@ -520,10 +535,10 @@ function GitHubContributionGraph({ username }) {
             <span className="font-mono text-[10px] font-bold text-[#333333] block">
               LAST 12 MONTHS
             </span>
-            <span className="font-display font-extrabold text-3xl text-[#000000]">
+            <span className="font-display font-extrabold text-3xl text-[#000000] leading-none">
               {calendar ? calendar.total : "—"}
             </span>
-            <span className="font-mono text-[11px] font-bold text-[#2563EB] block">
+            <span className="font-mono text-[11px] font-bold text-[#2563EB] block pt-0.5">
               CONTRIBUTIONS
             </span>
           </div>
@@ -543,12 +558,12 @@ function GitHubContributionGraph({ username }) {
         </div>
       </div>
 
-      {/* Right 9 Cols: Neutral White Contribution Matrix (60% Neutral Rule) */}
-      <div className="lg:col-span-9 bg-[#FFFFFF] p-5 sm:p-7 flex flex-col justify-between space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold">
-          <span className="text-[#333333]">@{username} • 53-Week Matrix</span>
-          <span className="bg-[#F4F4F0] border-2 border-[#000000] px-2.5 py-0.5 text-[11px]">
-            {activeDay ? formatDayLabel(activeDay) : "Hover or tap a square to inspect date"}
+      {/* Right 9 Cols: Neutral White Contribution Matrix */}
+      <div className="lg:col-span-9 bg-[#FFFFFF] p-2.5 sm:p-7 flex flex-col justify-between space-y-2 sm:space-y-4">
+        <div className="flex items-center justify-between gap-1.5 font-mono text-[10px] sm:text-xs font-bold">
+          <span className="text-[#333333] shrink-0">@{username}</span>
+          <span className="bg-[#F4F4F0] border border-[#000000] sm:border-2 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[11px] truncate">
+            {activeDay ? formatDayLabel(activeDay) : "Tap square to inspect"}
           </span>
         </div>
 
@@ -620,12 +635,13 @@ function GitHubContributionGraph({ username }) {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-[#000000]/15 font-mono text-[11px] font-bold text-[#333333]">
-          <span>Real-time public activity from GitHub</span>
-          <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 sm:pt-2 border-t-2 border-[#000000]/15 font-mono text-[10px] sm:text-[11px] font-bold text-[#333333]">
+          <span className="hidden sm:inline">Real-time public activity from GitHub</span>
+          <span className="sm:hidden">Live GitHub commits</span>
+          <div className="flex items-center gap-1 sm:gap-1.5">
             <span>Less</span>
             {GH_LEVEL_COLORS.map((cls, idx) => (
-              <span key={idx} className={`w-[11px] h-[11px] border inline-block ${cls}`} />
+              <span key={idx} className={`w-[10px] h-[10px] sm:w-[11px] sm:h-[11px] border inline-block ${cls}`} />
             ))}
             <span>More</span>
           </div>
@@ -637,6 +653,7 @@ function GitHubContributionGraph({ username }) {
 
 export default function HaekalPortfolio() {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [mobileRecordTab, setMobileRecordTab] = useState("exp");
   const [copied, setCopied] = useState(false);
   const [wibTime, setWibTime] = useState("");
 
@@ -669,21 +686,55 @@ export default function HaekalPortfolio() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F4F0] text-[#000000] py-3 sm:py-8 px-3 sm:px-6 overflow-x-hidden">
-      <div className="max-w-6xl mx-auto border-[3px] border-[#000000] bg-[#FFFFFF] shadow-[4px_4px_0_#000000] sm:shadow-[6px_6px_0_#000000]">
+    <div className="min-h-screen bg-[#F4F4F0] text-[#000000] py-1.5 sm:py-8 px-1.5 sm:px-6 overflow-x-hidden">
+      <div className="max-w-6xl mx-auto border-[2.5px] sm:border-[3px] border-[#000000] bg-[#FFFFFF] shadow-[3px_3px_0_#000000] sm:shadow-[6px_6px_0_#000000]">
         {/* =================================================================
-            1. TOP NAVIGATION BAR (GOLD / WHITE / BLACK)
+            1. TOP NAVIGATION BAR (SINGLE COMPACT BAR ON MOBILE, FULL GRID ON DESKTOP)
         ================================================================= */}
-        <header className="border-b-[3px] border-[#000000]">
-          <div className="grid grid-cols-12">
+        <header className="border-b-[2.5px] sm:border-b-[3px] border-[#000000]">
+          {/* Mobile Single-Row Compact Bar (< md) */}
+          <div className="flex md:hidden items-stretch justify-between bg-[#FFFFFF]">
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="col-span-6 md:col-span-3 bg-[#FACC15] hover:bg-[#fde047] text-[#000000] border-r-[3px] border-[#000000] px-3.5 sm:px-4 py-3.5 text-left font-mono text-xs sm:text-sm font-bold tracking-tight cursor-pointer transition-colors"
+              className="bg-[#FACC15] text-[#000000] border-r-2 border-[#000000] px-2.5 py-2 font-mono text-[11px] font-bold tracking-tight shrink-0 cursor-pointer"
             >
-               {profile.brand}
+              ◆ {profile.brand}
             </button>
 
-            <nav className="hidden md:flex col-span-6 bg-[#FFFFFF] items-center justify-center gap-7 font-mono text-xs font-bold">
+            <nav className="flex-1 grid grid-cols-3 divide-x divide-[#000000]/20 font-mono text-[9px] font-bold">
+              {[
+                { label: "WORKS", id: "works" },
+                { label: "EXP", id: "experience" },
+                { label: "GITHUB", id: "github-sync" }
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollTo(item.id)}
+                  className="py-2 text-center hover:bg-[#F4F4F0] active:bg-[#FACC15] cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+
+            <button
+              onClick={copyEmail}
+              className="bg-[#000000] active:bg-[#2563EB] text-[#FACC15] border-l-2 border-[#000000] px-2.5 py-2 font-mono text-[10px] font-bold shrink-0 cursor-pointer"
+            >
+              {copied ? "✓ COPIED" : "EMAIL →"}
+            </button>
+          </div>
+
+          {/* Desktop 12-Col Navigation (md+) */}
+          <div className="hidden md:grid grid-cols-12">
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="col-span-3 bg-[#FACC15] hover:bg-[#fde047] text-[#000000] border-r-[3px] border-[#000000] px-4 py-3.5 text-left font-mono text-sm font-bold tracking-tight cursor-pointer transition-colors"
+            >
+              ◆ {profile.brand}
+            </button>
+
+            <nav className="col-span-6 bg-[#FFFFFF] flex items-center justify-center gap-7 font-mono text-xs font-bold">
               {[
                 { label: "STACK", id: "stack" },
                 { label: "WORKS", id: "works" },
@@ -702,37 +753,78 @@ export default function HaekalPortfolio() {
 
             <button
               onClick={copyEmail}
-              className="col-span-6 md:col-span-3 bg-[#000000] hover:bg-[#2563EB] text-[#FFFFFF] md:border-l-[3px] border-[#000000] px-3.5 sm:px-4 py-3.5 font-mono text-xs sm:text-sm font-bold tracking-wide cursor-pointer transition-colors"
+              className="col-span-3 bg-[#000000] hover:bg-[#2563EB] text-[#FFFFFF] border-l-[3px] border-[#000000] px-4 py-3.5 font-mono text-sm font-bold tracking-wide cursor-pointer transition-colors"
             >
               {copied ? "✓ COPIED" : "LET'S TALK →"}
             </button>
           </div>
-
-          <nav className="flex md:hidden items-center justify-around border-t-[3px] border-[#000000] bg-[#FFFFFF] px-2 py-2.5 font-mono text-[11px] font-bold">
-            {[
-              { label: "STACK", id: "stack" },
-              { label: "WORKS", id: "works" },
-              { label: "EXP", id: "experience" },
-              { label: "CERTS", id: "credentials" }
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollTo(item.id)}
-                className="px-2 py-1 hover:text-[#2563EB] cursor-pointer"
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
         </header>
 
         {/* =================================================================
-            2. HERO (COBALT BLUE PIXEL PROFILE + NEUTRAL GRID CANVAS)
+            2. HERO — DEDICATED BENTO DOSSIER ON MOBILE (< lg), 2-COL SPLIT ON DESKTOP (lg+)
         ================================================================= */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 border-b-[3px] border-[#000000]">
+        {/* MOBILE COMPACT HERO (< lg) */}
+        <section className="lg:hidden border-b-[2.5px] border-[#000000] bg-brutal-grid">
+          {/* Compact Top Status Strip */}
+          <div className="bg-[#2563EB] border-b-2 border-[#000000] px-2.5 py-1.5 flex items-center justify-between gap-1.5 font-mono text-[9px] font-bold">
+            <span className="bg-[#FACC15] text-[#000000] border border-[#000000] px-1.5 py-0.5 truncate">
+              ● {profile.status}
+            </span>
+            <span className="bg-[#FFFFFF] text-[#000000] border border-[#000000] px-1.5 py-0.5 shrink-0">
+              ULBI • GPA 3.65
+            </span>
+          </div>
+
+          {/* Unified Dossier Card: Photo Left + Name/Role Right */}
+          <div className="p-3 space-y-2.5">
+            <div className="flex items-center gap-3">
+              <div className="relative w-[82px] h-[82px] shrink-0">
+                <div className="absolute -top-1 -right-1 w-full h-full bg-[#FACC15] border-2 border-[#000000]" />
+                <div className="relative w-full h-full border-2 border-[#000000] shadow-[2px_2px_0_#000000] overflow-hidden">
+                  <PixelatedPhoto src={profile.photo} alt={profile.name} />
+                </div>
+              </div>
+
+              <div className="min-w-0 flex-1 space-y-1">
+                <span className="inline-block bg-[#000000] text-[#FACC15] font-mono text-[9px] font-bold uppercase px-1.5 py-0.5">
+                  {profile.name}
+                </span>
+                <h1 className="font-display font-extrabold text-xl leading-[0.96] tracking-tight uppercase text-[#000000]">
+                  {profile.role}
+                </h1>
+                <p className="font-mono text-[10px] font-bold text-[#2563EB]">
+                  Bandung, ID {wibTime ? `• ${wibTime} WIB` : ""}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-[11px] text-[#333333] leading-snug">
+              {profile.bio}
+            </p>
+
+            <div className="grid grid-cols-2 gap-2 pt-0.5">
+              <button
+                onClick={() => scrollTo("works")}
+                className="brutal-btn bg-[#FACC15] text-[#000000] font-mono text-[10px] uppercase py-2 px-2 text-center cursor-pointer"
+              >
+                EXPLORE WORKS ↓
+              </button>
+              <a
+                href={profile.resume}
+                download="CV-Muhamad-Haekal-Syukur.pdf"
+                className="brutal-btn bg-[#FFFFFF] text-[#000000] font-mono text-[10px] uppercase py-2 px-2 text-center"
+              >
+                RESUME PDF ↓
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* DESKTOP 2-COL HERO (lg+) */}
+        <section className="hidden lg:grid lg:grid-cols-12 border-b-[3px] border-[#000000]">
           {/* Left: Cobalt Blue Profile Block */}
-          <div className="lg:col-span-5 bg-[#2563EB] text-[#000000] p-5 sm:p-9 lg:border-r-[3px] border-b-[3px] lg:border-b-0 border-[#000000] flex flex-col justify-between space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] font-bold">
+          <div className="lg:col-span-5 bg-[#2563EB] text-[#000000] p-9 border-r-[3px] border-[#000000] flex flex-col justify-between space-y-6">
+            <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-bold">
               <span className="bg-[#FACC15] text-[#000000] border-2 border-[#000000] px-2.5 py-0.5 shadow-[2px_2px_0_#000000]">
                 ● {profile.status}
               </span>
@@ -742,15 +834,10 @@ export default function HaekalPortfolio() {
             </div>
 
             <div className="relative mx-auto w-full max-w-[264px]">
-              {/* Offset Gold Frame */}
               <div className="absolute -top-2.5 -right-2.5 w-full h-60 bg-[#FACC15] border-2 border-[#000000]" />
-
-              {/* Pixelated Portrait Canvas */}
               <div className="relative h-60 border-2 border-[#000000] shadow-[4px_4px_0_#000000] overflow-hidden">
                 <PixelatedPhoto src={profile.photo} alt={profile.name} />
               </div>
-
-              {/* Overlapping Pitch Black Code Card */}
               <div className="relative -mt-6 -ml-2 bg-[#000000] text-[#FFFFFF] border-2 border-[#000000] shadow-[4px_4px_0_#FF4D00] p-3 font-mono text-[11px] leading-relaxed">
                 <p className="text-[#FACC15] font-bold">&gt; haekal --profile</p>
                 <p>focus: [&apos;Web Apps&apos;, &apos;APIs&apos;, &apos;Clean Code&apos;]</p>
@@ -765,17 +852,17 @@ export default function HaekalPortfolio() {
           </div>
 
           {/* Right: 60% Neutral Subtle Grid Canvas */}
-          <div className="lg:col-span-7 bg-brutal-grid p-6 sm:p-10 flex flex-col justify-between space-y-8">
+          <div className="lg:col-span-7 bg-brutal-grid p-10 flex flex-col justify-between space-y-8">
             <div className="space-y-4">
               <span className="inline-block bg-[#000000] text-[#FACC15] border-2 border-[#000000] shadow-[3px_3px_0_#FF4D00] font-mono text-[11px] font-bold uppercase px-3 py-1">
                 {profile.name}
               </span>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[0.98] tracking-tight uppercase text-[#000000]">
+              <h1 className="font-display font-extrabold text-5xl leading-[0.98] tracking-tight uppercase text-[#000000]">
                 {profile.role}
               </h1>
 
-              <p className="text-sm sm:text-base text-[#333333] leading-relaxed max-w-xl pt-1">
+              <p className="text-base text-[#333333] leading-relaxed max-w-xl pt-1">
                 {profile.bio}
               </p>
 
@@ -807,29 +894,32 @@ export default function HaekalPortfolio() {
         </section>
 
         {/* =================================================================
-            3. AUTO-SLIDING TECH STACK (PURPLE LABEL + WHITE STRIP)
+            3. AUTO-SLIDING TECH STACK (INLINE SINGLE-STRIP ON MOBILE, 12-COL ON DESKTOP)
         ================================================================= */}
-        <section id="stack" className="scroll-mt-16 grid grid-cols-1 md:grid-cols-12 border-b-[3px] border-[#000000]">
-          <div className="md:col-span-2 bg-[#000000] text-[#FACC15] md:border-r-[3px] border-b-[3px] md:border-b-0 border-[#000000] px-4 py-4 flex md:flex-col justify-between items-center md:items-start">
-            <span className="font-mono text-xs font-bold tracking-wider uppercase">
-              TECH STACK
+        <section
+          id="stack"
+          className="scroll-mt-14 flex md:grid md:grid-cols-12 items-stretch border-b-[2.5px] sm:border-b-[3px] border-[#000000]"
+        >
+          <div className="bg-[#000000] text-[#FACC15] border-r-2 md:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-1.5 sm:py-4 flex flex-col justify-center md:justify-between items-start shrink-0 md:col-span-2">
+            <span className="font-mono text-[10px] sm:text-xs font-bold tracking-wider uppercase leading-tight">
+              STACK
             </span>
-            <span className="font-mono text-[10px] text-[#FFFFFF]">
-              {slidingSkills.length} TOOLS ⇄
+            <span className="font-mono text-[9px] sm:text-[10px] text-[#FFFFFF] leading-tight">
+              {slidingSkills.length} ⇄
             </span>
           </div>
 
-          <div className="md:col-span-10 bg-[#FFFFFF] py-4 overflow-hidden flex items-center">
+          <div className="flex-1 md:col-span-10 bg-[#FFFFFF] py-1.5 sm:py-4 overflow-hidden flex items-center min-w-0">
             <div className="skills-marquee-track">
               {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center gap-4 pr-4">
+                <div key={dup} className="flex items-center gap-2 sm:gap-4 pr-2 sm:pr-4">
                   {slidingSkills.map((sk) => (
                     <div
                       key={`${dup}-${sk.name}`}
-                      className="flex items-center gap-2.5 border-2 border-[#000000] bg-[#F4F4F0] px-3 py-2 shadow-[3px_3px_0_#000000] shrink-0"
+                      className="flex items-center gap-1.5 sm:gap-2.5 border-2 border-[#000000] bg-[#F4F4F0] px-2 sm:px-3 py-1 sm:py-2 shadow-[2px_2px_0_#000000] sm:shadow-[3px_3px_0_#000000] shrink-0"
                     >
                       <SkillLogo logo={sk.logo} name={sk.name} code={sk.code} />
-                      <span className="font-mono text-xs font-bold whitespace-nowrap">
+                      <span className="font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
                         {sk.name}
                       </span>
                     </div>
@@ -841,45 +931,69 @@ export default function HaekalPortfolio() {
         </section>
 
         {/* =================================================================
-            4. SELECTED WORKS (NEUTRAL PAPER + POP TRIADIC ACCENTS)
+            4. SELECTED WORKS (COMPACT NUMBERED SWITCHER ON MOBILE, SPLIT VIEW ON DESKTOP)
         ================================================================= */}
-        <section id="works" className="scroll-mt-16 border-b-[3px] border-[#000000]">
-          <div className="px-6 sm:px-8 py-5 border-b-[3px] border-[#000000] bg-[#F4F4F0] flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span className="font-mono text-[11px] font-bold uppercase text-[#2563EB]">
+        <section id="works" className="scroll-mt-14 border-b-[2.5px] sm:border-b-[3px] border-[#000000]">
+          <div className="px-3 sm:px-8 py-2 sm:py-5 border-b-2 sm:border-b-[3px] border-[#000000] bg-[#F4F4F0] flex items-center justify-between gap-2">
+            <div className="flex sm:block items-baseline gap-2">
+              <span className="hidden sm:block font-mono text-[11px] font-bold uppercase text-[#2563EB]">
                 CURATED REPOSITORIES
               </span>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase">
+              <h2 className="font-display font-extrabold text-base sm:text-3xl uppercase leading-tight">
                 SELECTED WORKS
               </h2>
             </div>
-            <span className="font-mono text-xs font-bold bg-[#FACC15] border-2 border-[#000000] px-3 py-1">
+            <span className="font-mono text-[10px] sm:text-xs font-bold bg-[#FACC15] border-2 border-[#000000] px-2 sm:px-3 py-0.5 sm:py-1 shrink-0">
               0{selectedIdx + 1} / 0{projects.length}
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Project Selector */}
-            <div className="lg:col-span-4 lg:border-r-[3px] border-b-[3px] lg:border-b-0 border-[#000000] grid grid-cols-2 lg:grid-cols-1 bg-[#FFFFFF]">
+            {/* MOBILE: 5-Column Equal Compact Tab Grid (All 5 visible at once, zero horizontal scroll needed) */}
+            <div className="grid grid-cols-5 lg:hidden border-b-2 border-[#000000] divide-x-2 divide-[#000000] bg-[#FFFFFF]">
+              {projects.map((p, idx) => {
+                const active = idx === selectedIdx;
+                const shortName = p.title.split(" ")[0];
+                return (
+                  <button
+                    key={p.id}
+                    onClick={() => setSelectedIdx(idx)}
+                    className={`py-1.5 px-1 text-center transition-colors cursor-pointer ${
+                      active ? `${p.accentBg} text-[#000000]` : "bg-[#FFFFFF] hover:bg-[#F4F4F0]"
+                    }`}
+                  >
+                    <span className="font-mono text-[9px] font-bold block leading-none">
+                      {p.num}
+                    </span>
+                    <span className="font-display font-extrabold text-[10px] uppercase block truncate mt-0.5">
+                      {shortName}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* DESKTOP: Full Vertical Project Selector (lg+) */}
+            <div className="hidden lg:block lg:col-span-4 lg:border-r-[3px] border-[#000000] divide-y-2 divide-[#000000] bg-[#FFFFFF]">
               {projects.map((p, idx) => {
                 const active = idx === selectedIdx;
                 return (
                   <button
                     key={p.id}
                     onClick={() => setSelectedIdx(idx)}
-                    className={`w-full text-left px-3.5 sm:px-5 py-3.5 sm:py-4 border-b-2 odd:border-r-2 last:col-span-2 last:border-r-0 last:border-b-0 lg:last:col-span-1 lg:odd:border-r-0 border-[#000000] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                    className={`w-full text-left px-5 py-4 flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
                       active ? `${p.accentBg} text-[#000000]` : "hover:bg-[#F4F4F0]"
                     }`}
                   >
                     <div className="min-w-0">
-                      <span className="font-mono text-[9px] sm:text-[10px] font-bold block text-[#333333] truncate">
+                      <span className="font-mono text-[10px] font-bold block text-[#333333] truncate">
                         {p.num} — {p.category}
                       </span>
-                      <span className="font-display font-extrabold text-sm sm:text-lg uppercase block truncate">
+                      <span className="font-display font-extrabold text-lg uppercase block truncate">
                         {p.title}
                       </span>
                     </div>
-                    <span className="font-mono text-xs sm:text-sm font-bold shrink-0">
+                    <span className="font-mono text-sm font-bold shrink-0">
                       {active ? "●" : "→"}
                     </span>
                   </button>
@@ -888,43 +1002,43 @@ export default function HaekalPortfolio() {
             </div>
 
             {/* Project Detail Stage */}
-            <div className="lg:col-span-8 p-6 sm:p-9 bg-[#FFFFFF] flex flex-col justify-between">
+            <div className="lg:col-span-8 p-3 sm:p-9 bg-[#FFFFFF] flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.article
                   key={activeProject.id}
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18 }}
-                  className="space-y-6"
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16 }}
+                  className="space-y-2.5 sm:space-y-6"
                 >
                   <div
-                    className={`brutal-card ${activeProject.accentBg} text-[#000000] p-5 sm:p-6 flex flex-wrap items-end justify-between gap-4`}
+                    className={`brutal-card ${activeProject.accentBg} text-[#000000] p-2.5 sm:p-6 flex items-start justify-between gap-2`}
                   >
-                    <div className="space-y-1">
-                      <span className="font-mono text-[11px] font-bold bg-[#FFFFFF] border-2 border-[#000000] px-2 py-0.5">
+                    <div className="space-y-0.5 sm:space-y-1 min-w-0">
+                      <span className="font-mono text-[9px] sm:text-[11px] font-bold bg-[#FFFFFF] border border-[#000000] sm:border-2 px-1.5 sm:px-2 py-0.5 inline-block">
                         {activeProject.category} • {activeProject.year}
                       </span>
-                      <h3 className="font-display font-extrabold text-2xl sm:text-4xl uppercase pt-1">
+                      <h3 className="font-display font-extrabold text-lg sm:text-4xl uppercase pt-0.5 leading-tight">
                         {activeProject.title}
                       </h3>
-                      <p className="font-mono text-xs font-bold">
+                      <p className="font-mono text-[10px] sm:text-xs font-bold leading-snug">
                         {activeProject.tagline}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-sm sm:text-base text-[#333333] leading-relaxed">
+                  <p className="text-[11px] sm:text-base text-[#333333] leading-snug sm:leading-relaxed">
                     {activeProject.description}
                   </p>
 
-                  <div className="bg-[#F4F4F0] border-2 border-[#000000] p-4 space-y-2">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#333333]">
-                      KEY ARCHITECTURE HIGHLIGHTS
+                  <div className="bg-[#F4F4F0] border-2 border-[#000000] p-2.5 sm:p-4 space-y-1 sm:space-y-2">
+                    <p className="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#333333]">
+                      KEY HIGHLIGHTS
                     </p>
-                    <ul className="space-y-1.5 font-mono text-xs text-[#000000]">
+                    <ul className="space-y-1 sm:space-y-1.5 font-mono text-[10px] sm:text-xs text-[#000000]">
                       {activeProject.highlights.map((h, i) => (
-                        <li key={i} className="flex items-start gap-2">
+                        <li key={i} className="flex items-start gap-1.5 leading-snug">
                           <span className="font-bold text-[#FF4D00]">▸</span>
                           <span>{h}</span>
                         </li>
@@ -932,25 +1046,25 @@ export default function HaekalPortfolio() {
                     </ul>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-4 pt-0.5 sm:pt-2">
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5">
                       {activeProject.tech.map((t) => (
                         <span
                           key={t}
-                          className="font-mono text-[11px] font-bold bg-[#F4F4F0] border-2 border-[#000000] px-2.5 py-0.5"
+                          className="font-mono text-[9px] sm:text-[11px] font-bold bg-[#F4F4F0] border border-[#000000] sm:border-2 px-1.5 sm:px-2.5 py-0.5"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5">
+                    <div className="grid grid-cols-2 sm:flex gap-2 sm:gap-2.5 w-full sm:w-auto">
                       {activeProject.live && (
                         <a
                           href={activeProject.live}
                           target="_blank"
                           rel="noreferrer"
-                          className="brutal-btn bg-[#FACC15] text-[#000000] font-mono text-xs uppercase px-4 py-2"
+                          className="brutal-btn text-center bg-[#FACC15] text-[#000000] font-mono text-[10px] sm:text-xs uppercase px-2.5 sm:px-4 py-1.5 sm:py-2"
                         >
                           LIVE SITE ↗
                         </a>
@@ -959,7 +1073,9 @@ export default function HaekalPortfolio() {
                         href={activeProject.repo}
                         target="_blank"
                         rel="noreferrer"
-                        className="brutal-btn bg-[#FFFFFF] text-[#000000] font-mono text-xs uppercase px-4 py-2"
+                        className={`brutal-btn text-center bg-[#FFFFFF] text-[#000000] font-mono text-[10px] sm:text-xs uppercase px-2.5 sm:px-4 py-1.5 sm:py-2 ${
+                          !activeProject.live ? "col-span-2" : ""
+                        }`}
                       >
                         SOURCE REPO ↗
                       </a>
@@ -972,14 +1088,111 @@ export default function HaekalPortfolio() {
         </section>
 
         {/* =================================================================
-            5. EXPERIENCE (WHITE TIMELINE) & CREDENTIALS (LIME GREEN BLOCK)
+            5. EXPERIENCE & CREDENTIALS
+               - MOBILE (< lg): COMPACT SEGMENTED TABS (EXPERIENCE | EDUCATION & CERTS)
+               - DESKTOP (lg+): SIDE-BY-SIDE 7/5 COLUMNS
         ================================================================= */}
-        <section
-          id="experience"
-          className="scroll-mt-16 grid grid-cols-1 lg:grid-cols-12 border-b-[3px] border-[#000000]"
-        >
+        {/* MOBILE TABBED EXPERIENCE + CERTS (< lg) */}
+        <section id="experience" className="lg:hidden scroll-mt-14 border-b-[2.5px] border-[#000000]">
+          <div className="grid grid-cols-2 border-b-2 border-[#000000] divide-x-2 divide-[#000000] font-mono text-[10px] font-bold">
+            <button
+              onClick={() => setMobileRecordTab("exp")}
+              className={`py-2 px-2 text-center uppercase transition-colors cursor-pointer ${
+                mobileRecordTab === "exp"
+                  ? "bg-[#2563EB] text-[#FFFFFF]"
+                  : "bg-[#F4F4F0] text-[#000000]"
+              }`}
+            >
+              ● EXPERIENCE ({experiences.length})
+            </button>
+            <button
+              onClick={() => setMobileRecordTab("certs")}
+              className={`py-2 px-2 text-center uppercase transition-colors cursor-pointer ${
+                mobileRecordTab === "certs"
+                  ? "bg-[#FACC15] text-[#000000]"
+                  : "bg-[#F4F4F0] text-[#000000]"
+              }`}
+            >
+              ◆ EDU &amp; CERTS ({certifications.length + 1})
+            </button>
+          </div>
+
+          {mobileRecordTab === "exp" ? (
+            <div className="p-3 bg-[#FFFFFF] space-y-2.5">
+              {experiences.map((exp) => (
+                <div
+                  key={exp.org}
+                  className="border-2 border-[#000000] bg-[#F4F4F0] p-2.5 space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <h3 className="font-mono text-[11px] font-bold uppercase truncate">
+                      {exp.role}
+                    </h3>
+                    <span
+                      className={`font-mono text-[9px] font-bold px-1.5 py-0.5 border border-[#000000] shrink-0 ${
+                        exp.active ? "bg-[#FACC15]" : "bg-[#FFFFFF]"
+                      }`}
+                    >
+                      {exp.badge}
+                    </span>
+                  </div>
+                  <p className="font-mono text-[10px] font-bold text-[#2563EB]">
+                    {exp.org}
+                  </p>
+                  <p className="text-[11px] text-[#333333] leading-snug">
+                    {exp.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-3 bg-[#FACC15] space-y-2">
+              <div className="border-2 border-[#000000] bg-[#FFFFFF] p-2.5 flex items-center justify-between gap-2">
+                <div>
+                  <span className="font-mono text-[9px] font-bold text-[#2563EB] block">
+                    ULBI BANDUNG
+                  </span>
+                  <p className="font-display font-extrabold text-xs uppercase">
+                    D4 Informatics Engineering
+                  </p>
+                </div>
+                <span className="font-mono text-[10px] font-bold bg-[#F4F4F0] border border-[#000000] px-1.5 py-0.5 shrink-0">
+                  GPA 3.65
+                </span>
+              </div>
+
+              {certifications.map((cert) => (
+                <a
+                  key={cert.title}
+                  href={cert.file}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-2 border-[#000000] bg-[#F4F4F0] active:bg-[#60A5FA] p-2.5 flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <span className="font-mono text-[9px] font-bold text-[#333333] block">
+                      {cert.issuer}
+                    </span>
+                    <p className="font-display font-extrabold text-xs truncate">
+                      {cert.title}
+                    </p>
+                    <p className="font-mono text-[9px] text-[#333333] truncate">
+                      {cert.scope}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[9px] font-bold bg-[#FFFFFF] border border-[#000000] px-1.5 py-1 shrink-0">
+                    PDF ↗
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* DESKTOP SIDE-BY-SIDE EXPERIENCE & CREDENTIALS (lg+) */}
+        <section className="hidden lg:grid lg:grid-cols-12 border-b-[3px] border-[#000000]">
           {/* Left 7 Cols: Neutral White Experience Timeline */}
-          <div className="lg:col-span-7 p-6 sm:p-9 lg:border-r-[3px] border-b-[3px] lg:border-b-0 border-[#000000] bg-[#FFFFFF] space-y-6">
+          <div className="lg:col-span-7 p-9 border-r-[3px] border-[#000000] bg-[#FFFFFF] space-y-6">
             <div>
               <span className="font-mono text-[11px] font-bold uppercase text-[#FF4D00]">
                 FIELD RECORD
@@ -998,7 +1211,7 @@ export default function HaekalPortfolio() {
                     }`}
                   />
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-mono text-xs sm:text-sm font-bold uppercase">
+                    <h3 className="font-mono text-sm font-bold uppercase">
                       {exp.role}
                     </h3>
                     <span
@@ -1012,7 +1225,7 @@ export default function HaekalPortfolio() {
                   <p className="font-mono text-xs font-bold text-[#2563EB]">
                     {exp.org}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#333333] leading-relaxed">
+                  <p className="text-sm text-[#333333] leading-relaxed">
                     {exp.desc}
                   </p>
                 </div>
@@ -1023,7 +1236,7 @@ export default function HaekalPortfolio() {
           {/* Right 5 Cols: Bold Gold Certifications Column */}
           <aside
             id="credentials"
-            className="lg:col-span-5 bg-[#FACC15] text-[#000000] p-6 sm:p-9 flex flex-col justify-between space-y-6"
+            className="lg:col-span-5 bg-[#FACC15] text-[#000000] p-9 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4">
               <div>
@@ -1070,33 +1283,42 @@ export default function HaekalPortfolio() {
         </section>
 
         {/* =================================================================
-            6. REAL-TIME GITHUB ACTIVITY (CORAL PINK + WHITE MATRIX)
+            6. REAL-TIME GITHUB ACTIVITY (SIGNAL ORANGE + WHITE MATRIX)
         ================================================================= */}
-        <GitHubContributionGraph username="Haekalss" />
+        <div id="github-sync" className="scroll-mt-14">
+          <GitHubContributionGraph username="Haekalss" />
+        </div>
 
         {/* =================================================================
             7. PITCH BLACK FOOTER CTA BANNER
         ================================================================= */}
-        <section className="bg-brutal-grid-purple text-[#FFFFFF] p-6 sm:p-9 border-b-[3px] border-[#000000] flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-          <div className="space-y-1">
-            <p className="font-mono text-xs font-bold text-[#FACC15] uppercase">
+        <section className="bg-brutal-grid-purple text-[#FFFFFF] p-3 sm:p-9 border-b-[2.5px] sm:border-b-[3px] border-[#000000] flex flex-col md:flex-row items-start md:items-center justify-between gap-2.5 sm:gap-5">
+          <div className="space-y-0.5 sm:space-y-1">
+            <p className="font-mono text-[9px] sm:text-xs font-bold text-[#FACC15] uppercase">
               DIRECT CONTACT
             </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl uppercase">
+            <h2 className="font-display font-extrabold text-sm sm:text-3xl uppercase leading-snug">
               LET&apos;S BUILD SOMETHING AMAZING TOGETHER.
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-3 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3 w-full md:w-auto shrink-0">
             <button
               onClick={copyEmail}
-              className="brutal-btn bg-[#FACC15] text-[#000000] font-mono text-xs uppercase px-5 py-3 cursor-pointer"
+              className="brutal-btn bg-[#FACC15] text-[#000000] font-mono text-[10px] sm:text-xs uppercase px-2.5 sm:px-5 py-2 sm:py-3 text-center cursor-pointer"
             >
-              {copied ? "✓ EMAIL COPIED!" : `COPY ${profile.email}`}
+              {copied ? (
+                "✓ COPIED!"
+              ) : (
+                <>
+                  <span className="sm:hidden">COPY EMAIL</span>
+                  <span className="hidden sm:inline">COPY {profile.email}</span>
+                </>
+              )}
             </button>
             <a
               href={`mailto:${profile.email}`}
-              className="brutal-btn bg-[#FFFFFF] text-[#000000] font-mono text-xs uppercase px-4 py-3"
+              className="brutal-btn bg-[#FFFFFF] text-[#000000] font-mono text-[10px] sm:text-xs uppercase px-2.5 sm:px-4 py-2 sm:py-3 text-center"
             >
               SEND MAIL ↗
             </a>
@@ -1107,20 +1329,20 @@ export default function HaekalPortfolio() {
             8. FOOTER BAR
         ================================================================= */}
         <footer className="grid grid-cols-12 items-center bg-[#FFFFFF]">
-          <div className="col-span-6 sm:col-span-4 bg-[#FACC15] border-r-[3px] border-[#000000] px-4 py-3 font-mono text-xs font-bold">
-             {profile.brand}
+          <div className="col-span-5 sm:col-span-4 bg-[#FACC15] border-r-2 sm:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-2 sm:py-3 font-mono text-[10px] sm:text-xs font-bold truncate">
+            ◆ {profile.brand}
           </div>
 
           <div className="hidden sm:block sm:col-span-4 text-center font-mono text-[11px] text-[#333333]">
             © {new Date().getFullYear()} {profile.name}
           </div>
 
-          <div className="col-span-6 sm:col-span-4 sm:border-l-[3px] border-[#000000] px-4 py-2 flex justify-end">
+          <div className="col-span-7 sm:col-span-4 sm:border-l-[3px] border-[#000000] px-2.5 sm:px-4 py-1.5 sm:py-2 flex justify-end">
             <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="brutal-btn bg-[#F4F4F0] hover:bg-[#60A5FA] px-3 py-1 font-mono text-xs"
+              className="brutal-btn bg-[#F4F4F0] hover:bg-[#60A5FA] px-2 sm:px-3 py-1 font-mono text-[10px] sm:text-xs"
             >
               GitHub {profile.handle} ↗
             </a>
