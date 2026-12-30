@@ -14,8 +14,7 @@ const profile = {
   location: "Bandung, ID",
   email: "haaaekall@gmail.com",
   github: "https://github.com/Haekalss",
-  resume: "/cv-muhamad-haekal-syukur.pdf",
-  photo: "/profile-photo.jpg?v=2"
+  resume: "/cv-muhamad-haekal-syukur.pdf"
 };
 
 // Auto-sliding skills strip items with verified official brand logos
@@ -309,60 +308,146 @@ const certifications = [
   }
 ];
 
-// Pixelated Portrait Renderer (Canvas downscale -> nearest-neighbor upscale)
-function PixelatedPhoto({ src, alt }) {
+// Pure JavaScript Canvas Procedural "Unknown" Pixel-Art Avatar (Zero Image Assets)
+const UNKNOWN_SILHOUETTE = [
+  "........................",
+  ".bb..................bb.",
+  ".b....................b.",
+  "........kkkkkkkk........",
+  ".......kbbkkkkkkk.......",
+  "......kbkkkkkkkkkk......",
+  "......kbkkkkkkkkkk......",
+  "......kbkkkkkkkkkk......",
+  "......kbkkkkkkkkkk......",
+  "......kbkkkkkkkkkk......",
+  "......kbkkkkkkkkkk......",
+  ".......kbkkkkkkkk.......",
+  "........kkkkkkkk........",
+  ".........kkkkkk.........",
+  "......kkkkkkkkkkkk......",
+  "....kkbbkkkkkkkkkkkk....",
+  "...kbbkkkkkkkkkkkkkkk...",
+  "..kbkkkkkkkkkkkkkkkkkk..",
+  "..kbkkkkkddddddkkkkkkk..",
+  "..kbkkkkddddddddkkkkkk..",
+  "..kbkkkkddddddddkkkkkk..",
+  "..kbkkkkddddddddkkkkkk..",
+  "..kbkkkkddddddddkkkkkk..",
+  "..kkkkkkkkkkkkkkkkkkkk.."
+];
+
+const UNKNOWN_QMARK = [
+  [10, 5], [11, 5], [12, 5], [13, 5],
+  [9, 6], [10, 6], [13, 6], [14, 6],
+  [13, 7], [14, 7],
+  [11, 8], [12, 8], [13, 8],
+  [11, 9], [12, 9],
+  [11, 11], [12, 11]
+];
+
+const AVATAR_PALETTE = {
+  k: "#000000",
+  d: "#18181B",
+  b: "#2563EB"
+};
+
+function UnknownAvatarCanvas({ alt }) {
   const canvasRef = useRef(null);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    const img = new Image();
-    img.src = src;
-    img.onload = () => {
-      if (!active || !canvasRef.current) return;
-      const canvas = canvasRef.current;
-      const ctx = canvas.getContext("2d");
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const grid = 24;
+    const cell = 11;
+    canvas.width = grid * cell;
+    canvas.height = grid * cell;
+    ctx.imageSmoothingEnabled = false;
 
-      // Crop centered around face & shoulders (balanced headroom above hair)
-      const size = Math.min(img.width, img.height * 0.64);
-      const sx = (img.width - size) * 0.53;
-      const sy = img.height * 0.17;
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-      // Subtle pixel resolution (84x84 blocks so face stays clear & recognizable)
-      const pxGrid = 84;
-      const off = document.createElement("canvas");
-      off.width = pxGrid;
-      off.height = pxGrid;
-      const offCtx = off.getContext("2d");
-      offCtx.imageSmoothingEnabled = true;
-      offCtx.drawImage(img, sx, sy, size, size, 0, 0, pxGrid, pxGrid);
+    const drawFrame = (tick) => {
+      // Neutral drafting paper background
+      ctx.fillStyle = "#F4F4F0";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      canvas.width = 264;
-      canvas.height = 264;
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(off, 0, 0, pxGrid, pxGrid, 0, 0, canvas.width, canvas.height);
-      setReady(true);
+      // Subtle pixel drafting dot-grid
+      ctx.fillStyle = "#DCDCD2";
+      for (let y = 0; y < grid; y += 2) {
+        for (let x = 0; x < grid; x += 2) {
+          ctx.fillRect(x * cell + 4, y * cell + 4, 2, 2);
+        }
+      }
+
+      // Draw pixel silhouette
+      for (let y = 0; y < UNKNOWN_SILHOUETTE.length; y++) {
+        const row = UNKNOWN_SILHOUETTE[y];
+        for (let x = 0; x < row.length; x++) {
+          const ch = row[x];
+          if (AVATAR_PALETTE[ch]) {
+            ctx.fillStyle = AVATAR_PALETTE[ch];
+            ctx.fillRect(x * cell, y * cell, cell, cell);
+          }
+        }
+      }
+
+      // Subtle animated 1px horizontal glitch pulse every ~4s
+      const glitchPhase = !reducedMotion && tick % 48 === 0;
+      const qOffsetX = glitchPhase ? 1 : 0;
+
+      // Hard Signal Orange drop shadow under "?"
+      ctx.fillStyle = "#FF4D00";
+      for (const [qx, qy] of UNKNOWN_QMARK) {
+        ctx.fillRect((qx + qOffsetX) * cell + 3, qy * cell + 3, cell, cell);
+      }
+
+      // Bold Amber Gold "?" emblem
+      ctx.fillStyle = "#FACC15";
+      for (const [qx, qy] of UNKNOWN_QMARK) {
+        ctx.fillRect((qx + qOffsetX) * cell, qy * cell, cell, cell);
+      }
+
+      // Small blinking Signal Orange status indicator in top-right viewfinder
+      const blinkOn = reducedMotion || Math.floor(tick / 8) % 2 === 0;
+      ctx.fillStyle = blinkOn ? "#FF4D00" : "#000000";
+      ctx.fillRect(20 * cell, 2 * cell, cell, cell);
+
+      // Subtle chest accent bar (Cobalt + Gold)
+      ctx.fillStyle = "#2563EB";
+      ctx.fillRect(15 * cell, 19 * cell, cell * 2, cell);
+      ctx.fillStyle = "#FACC15";
+      ctx.fillRect(17 * cell, 19 * cell, cell, cell);
+
+      // Sweeping translucent scanline band
+      if (!reducedMotion) {
+        const scanY = ((tick * 4) % (canvas.height + 44)) - 22;
+        ctx.fillStyle = "rgba(37, 99, 235, 0.12)";
+        ctx.fillRect(0, scanY, canvas.width, 10);
+      }
     };
-    return () => {
-      active = false;
-    };
-  }, [src]);
+
+    let tick = 0;
+    drawFrame(tick);
+    if (reducedMotion) return undefined;
+
+    const timer = setInterval(() => {
+      tick += 1;
+      drawFrame(tick);
+    }, 100);
+
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="relative w-full h-full bg-[#F4F4F0]">
       <canvas
         ref={canvasRef}
+        role="img"
         aria-label={alt}
-        className={`w-full h-full object-cover pixel-canvas ${ready ? "block" : "hidden"}`}
+        className="w-full h-full object-cover pixel-canvas block"
       />
-      {!ready && (
-        <img
-          src={src}
-          alt={alt}
-          className="w-full h-full object-cover object-[51%_36%] scale-[1.22]"
-        />
-      )}
     </div>
   );
 }
@@ -786,7 +871,7 @@ export default function HaekalPortfolio() {
               <div className="relative w-[82px] h-[82px] shrink-0">
                 <div className="absolute -top-1 -right-1 w-full h-full bg-[#FACC15] border-2 border-[#000000]" />
                 <div className="relative w-full h-full border-2 border-[#000000] shadow-[2px_2px_0_#000000] overflow-hidden">
-                  <PixelatedPhoto src={profile.photo} alt={profile.name} />
+                  <UnknownAvatarCanvas alt={`${profile.name} — Unknown Avatar`} />
                 </div>
               </div>
 
@@ -841,7 +926,7 @@ export default function HaekalPortfolio() {
             <div className="relative mx-auto w-full max-w-[264px]">
               <div className="absolute -top-2.5 -right-2.5 w-full h-60 bg-[#FACC15] border-2 border-[#000000]" />
               <div className="relative h-60 border-2 border-[#000000] shadow-[4px_4px_0_#000000] overflow-hidden">
-                <PixelatedPhoto src={profile.photo} alt={profile.name} />
+                <UnknownAvatarCanvas alt={`${profile.name} — Unknown Avatar`} />
               </div>
               <div className="relative -mt-6 -ml-2 bg-[#000000] text-[#FFFFFF] border-2 border-[#000000] shadow-[4px_4px_0_#FF4D00] p-3 font-mono text-[11px] leading-relaxed">
                 <p className="text-[#FACC15] font-bold">&gt; haekal --profile</p>
@@ -1335,7 +1420,7 @@ export default function HaekalPortfolio() {
         ================================================================= */}
         <footer className="grid grid-cols-12 items-center bg-[#FFFFFF]">
           <div className="col-span-5 sm:col-span-4 bg-[#FACC15] border-r-2 sm:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-2 sm:py-3 font-mono text-[10px] sm:text-xs font-bold truncate">
-            ◆ {profile.brand}
+             {profile.brand}
           </div>
 
           <div className="hidden sm:block sm:col-span-4 text-center font-mono text-[11px] text-[#333333]">
