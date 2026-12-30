@@ -9,13 +9,13 @@ const profile = {
   name: "Muhamad Haekal Syukur",
   handle: "@Haekalss",
   role: "FULL-STACK DEVELOPER",
-  status: "INTERNING @ DISKOMINFO JABAR",
+  status: "AVAILABLE FOR WORK",
   bio: "I build scalable web applications, interactive digital experiences, and reliable backend services with clean, maintainable code.",
   location: "Bandung, ID",
   email: "haaaekall@gmail.com",
   github: "https://github.com/Haekalss",
   resume: "/cv-muhamad-haekal-syukur.pdf",
-  photo: "/profile-photo.jpg"
+  photo: "/profile-photo.jpg?v=2"
 };
 
 // Auto-sliding skills strip items with verified official brand logos
@@ -121,6 +121,11 @@ const slidingSkills = [
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
   },
   {
+    name: "Vite",
+    code: "VT",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg"
+  },
+  {
     name: "Gemini AI",
     code: "AI",
     logo: "https://cdn.simpleicons.org/googlegemini/2563EB"
@@ -173,7 +178,7 @@ const projects = [
     num: "01",
     title: "Green Profiler",
     category: "RUST CLI • SYSTEMS",
-    year: "2025",
+    year: "2026",
     accentBg: "bg-[#FACC15]",
     tagline: "Universal Process-Level Energy & Static Code Quality Profiler",
     description:
@@ -226,23 +231,23 @@ const projects = [
     repo: "https://github.com/Haekalss/-Dishy"
   },
   {
-    id: "translator-agent",
+    id: "sinarjaya-courier",
     num: "04",
-    title: "Translator Agent",
-    category: "AI MICROSERVICE • MAS",
-    year: "2025",
+    title: "Sinarjaya Courier",
+    category: "HD-2D VOXEL • THREE.JS",
+    year: "2026",
     accentBg: "bg-[#60A5FA]",
-    tagline: "Autonomous AI Translation Microservice for Multi-Agent Systems",
+    tagline: "HD-2D Voxel Indonesian Courier & Ojek Life Simulation",
     description:
-      "Microservice-based AI translation agent engineered for a Multi-Agent System (MAS) ecosystem. Uses Gemini AI with a strict TypeScript validation pipeline to automatically parse target language and writing tone.",
+      "Browser-based HD-2D voxel diorama simulation of a daily package courier and ojek rider set in fictional Kota Sinarjaya. Built with Three.js and TypeScript featuring procedural Web Audio, Heading-Up GPS navigation, ISO/FPP cameras, dynamic weather, and cross-device controls.",
     highlights: [
-      "Autonomous intent parsing for target language and tone without separate form fields",
-      "Strict TypeScript payload validator and translation quality checker",
-      "Standardized Orchestrator REST API contract with dynamic HTTP status mapping"
+      "Instanced Three.js HD-2D voxel city with 4-way AI traffic lights, 31 shift-based street vendors, and dynamic weather/time cycles",
+      "Dual Isometric & First-Person (FPP) cameras, Heading-Up GPS minimap, and keyboard, mobile touch, & Gamepad support",
+      "Procedural 5-layer Web Audio synthesizer, 6 motorbike upgrade paths, and optional Gemini AI NPC dialogue director"
     ],
-    tech: ["TypeScript", "Next.js", "Gemini AI", "REST API", "Vercel"],
-    live: "https://translator-agent-one.vercel.app/",
-    repo: "https://github.com/Haekalss/translator-agent"
+    tech: ["TypeScript", "Three.js", "Vite", "Web Audio API", "Gemini AI", "IndexedDB"],
+    live: "https://sinarjaya-courier.vercel.app",
+    repo: "https://github.com/Haekalss/sinarjaya-courier"
   },
   {
     id: "solar-system",
@@ -269,9 +274,9 @@ const experiences = [
   {
     role: "Full-Stack Developer Intern",
     org: "Diskominfo Jabar",
-    badge: "CURRENT",
-    active: true,
-    desc: "Developing full-stack web features across frontend and backend services while managing institutional Git repositories, branching strategies, and pull request hygiene."
+    badge: "OCT – DEC 2026",
+    active: false,
+    desc: "Developed full-stack web features with Next.js and Laravel, handled deployments on Vercel and Railway, and managed institutional Git repositories and PR workflows for a 10+ member team."
   },
   {
     role: "Project Manager",
@@ -318,10 +323,10 @@ function PixelatedPhoto({ src, alt }) {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext("2d");
 
-      // Crop centered around face & shoulders (skip empty top wall)
-      const size = Math.min(img.width, img.height * 0.72);
-      const sx = (img.width - size) / 2;
-      const sy = img.height * 0.25;
+      // Crop centered around face & shoulders (balanced headroom above hair)
+      const size = Math.min(img.width, img.height * 0.64);
+      const sx = (img.width - size) * 0.53;
+      const sy = img.height * 0.17;
 
       // Subtle pixel resolution (84x84 blocks so face stays clear & recognizable)
       const pxGrid = 84;
@@ -355,7 +360,7 @@ function PixelatedPhoto({ src, alt }) {
         <img
           src={src}
           alt={alt}
-          className="w-full h-full object-cover object-[50%_68%] scale-[1.28]"
+          className="w-full h-full object-cover object-[51%_36%] scale-[1.22]"
         />
       )}
     </div>
@@ -698,7 +703,7 @@ export default function HaekalPortfolio() {
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="bg-[#FACC15] text-[#000000] border-r-2 border-[#000000] px-2.5 py-2 font-mono text-[11px] font-bold tracking-tight shrink-0 cursor-pointer"
             >
-              ◆ {profile.brand}
+               {profile.brand}
             </button>
 
             <nav className="flex-1 grid grid-cols-3 divide-x divide-[#000000]/20 font-mono text-[9px] font-bold">
@@ -731,7 +736,7 @@ export default function HaekalPortfolio() {
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="col-span-3 bg-[#FACC15] hover:bg-[#fde047] text-[#000000] border-r-[3px] border-[#000000] px-4 py-3.5 text-left font-mono text-sm font-bold tracking-tight cursor-pointer transition-colors"
             >
-              ◆ {profile.brand}
+               {profile.brand}
             </button>
 
             <nav className="col-span-6 bg-[#FFFFFF] flex items-center justify-center gap-7 font-mono text-xs font-bold">
