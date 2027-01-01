@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // =========================================================================
-// CURATED PORTFOLIO DATA — MUHAMAD HAEKAL SYUKUR (EXCLUDING APTIKA)
+// CURATED PORTFOLIO DATA — MUHAMAD HAEKAL SYUKUR
 // =========================================================================
 const profile = {
   brand: "</> Haekall",
@@ -10,49 +10,31 @@ const profile = {
   handle: "@Haekalss",
   role: "FULL-STACK DEVELOPER",
   status: "AVAILABLE FOR WORK",
-  bio: "I build scalable web applications, interactive digital experiences, and reliable backend services with clean, maintainable code.",
+  bio: "I build scalable web applications, interactive 3D & real-time digital experiences, and reliable backend services with clean, maintainable code.",
   location: "Bandung, ID",
   email: "haaaekall@gmail.com",
   github: "https://github.com/Haekalss",
+  linkedin: "https://www.linkedin.com/in/haekalsss/",
+  avatar: "/avatar-haekal.jpg",
   resume: "/cv-muhamad-haekal-syukur.pdf"
 };
 
-// Auto-sliding skills strip items with verified official brand logos
-const slidingSkills = [
-  {
-    name: "Rust (Native)",
-    code: "RS",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg"
-  },
-  {
-    name: "Next.js",
-    code: "NX",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
-  },
+// Core Stack (Primary Technologies)
+const coreSkills = [
   {
     name: "TypeScript",
     code: "TS",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
   },
   {
-    name: "Go (Golang)",
-    code: "GO",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg"
+    name: "JavaScript",
+    code: "JS",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
   },
   {
-    name: "PHP",
-    code: "PH",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
-  },
-  {
-    name: "Laravel",
-    code: "LV",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg"
-  },
-  {
-    name: "C#",
-    code: "C#",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg"
+    name: "Next.js",
+    code: "NX",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
   },
   {
     name: "React",
@@ -63,6 +45,50 @@ const slidingSkills = [
     name: "Node.js",
     code: "ND",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+  },
+  {
+    name: "Tailwind CSS",
+    code: "TW",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+  },
+  {
+    name: "MongoDB",
+    code: "MG",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+  },
+  {
+    name: "Socket.io",
+    code: "WS",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg"
+  },
+  {
+    name: "Three.js",
+    code: "3D",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
+  }
+];
+
+// Supporting / Also Experienced In (Auto-Sliding Strip)
+const supportingSkills = [
+  {
+    name: "Laravel",
+    code: "LV",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg"
+  },
+  {
+    name: "PHP",
+    code: "PH",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
+  },
+  {
+    name: "Go (Golang)",
+    code: "GO",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg"
+  },
+  {
+    name: "Rust (Native)",
+    code: "RS",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg"
   },
   {
     name: "Express.js",
@@ -80,26 +106,6 @@ const slidingSkills = [
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg"
   },
   {
-    name: "Tailwind CSS",
-    code: "TW",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
-  },
-  {
-    name: "Socket.io",
-    code: "WS",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg"
-  },
-  {
-    name: "MongoDB",
-    code: "MG",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
-  },
-  {
-    name: "Firebase",
-    code: "FB",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg"
-  },
-  {
     name: "Framer Motion",
     code: "FM",
     logo: "https://cdn.simpleicons.org/framer/000000"
@@ -113,11 +119,6 @@ const slidingSkills = [
     name: "NextAuth.js",
     code: "AU",
     logo: "https://authjs.dev/img/etc/logo-sm.webp"
-  },
-  {
-    name: "Three.js",
-    code: "3D",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg"
   },
   {
     name: "Vite",
@@ -140,16 +141,6 @@ const slidingSkills = [
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
   },
   {
-    name: "Windows NT API",
-    code: "NT",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg"
-  },
-  {
-    name: "Linux /proc",
-    code: "LX",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"
-  },
-  {
     name: "Git & GitHub",
     code: "GT",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
@@ -163,11 +154,6 @@ const slidingSkills = [
     name: "Railway",
     code: "RW",
     logo: "https://cdn.simpleicons.org/railway/000000"
-  },
-  {
-    name: "Wasmer",
-    code: "WM",
-    logo: "https://cdn.simpleicons.org/wasmer/000000"
   }
 ];
 
@@ -188,6 +174,7 @@ const projects = [
       "Automated HTML audit reports & runtime accelerator checks (OPcache/JIT)"
     ],
     tech: ["Rust (Native)", "Windows NT API", "Linux /proc", "Static Analysis", "PowerShell"],
+    preview: "/previews/green-profiler.png",
     live: "https://greenprofiler.github.io",
     repo: "https://github.com/greenprofiler/greenprofiler"
   },
@@ -207,7 +194,8 @@ const projects = [
       "Creator dashboard with live feeds, custom alerts, and Chart.js analytics"
     ],
     tech: ["Next.js", "MongoDB", "Mongoose", "Socket.io", "NextAuth.js", "GSAP", "Midtrans"],
-    live: "https://www.nyumbangin.web.id/",
+    preview: "/previews/nyumbangin.png",
+    live: "https://nyumbangin-sini.vercel.app",
     repo: "https://github.com/Haekalss/Nyumbangin"
   },
   {
@@ -226,6 +214,7 @@ const projects = [
       "Modular discography, tour schedule, and merch components"
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    preview: "/previews/dishy.png",
     live: "https://www.dishy.web.id/",
     repo: "https://github.com/Haekalss/-Dishy"
   },
@@ -245,6 +234,7 @@ const projects = [
       "Procedural 5-layer Web Audio synthesizer, 6 motorbike upgrade paths, and optional Gemini AI NPC dialogue director"
     ],
     tech: ["TypeScript", "Three.js", "Vite", "Web Audio API", "Gemini AI", "IndexedDB"],
+    preview: "/previews/sinarjaya-courier.png",
     live: "https://sinarjaya-courier.vercel.app",
     repo: "https://github.com/Haekalss/sinarjaya-courier"
   },
@@ -264,6 +254,7 @@ const projects = [
       "Textured celestial bodies with custom lighting and responsive canvas sizing"
     ],
     tech: ["JavaScript", "Three.js", "WebGL", "OrbitControls", "HTML5 / CSS3"],
+    preview: "/previews/solar-system.png",
     live: "https://haekalss.github.io/Solar-System/",
     repo: "https://github.com/Haekalss/Solar-System"
   }
@@ -275,7 +266,7 @@ const experiences = [
     org: "Diskominfo Jabar",
     badge: "OCT – DEC 2026",
     active: false,
-    desc: "Developed full-stack web features with Next.js and Laravel, handled deployments on Vercel and Railway, and managed institutional Git repositories and PR workflows for a 10+ member team."
+    desc: "Continued development of unfinished modules on an internal government web application using Next.js and Laravel. Refactored messy legacy code structures, revamped UI/UX, built a new login portal, handled Vercel & Railway deployments, and managed Git PR workflows for a 10+ member team."
   },
   {
     role: "Project Manager",
@@ -308,147 +299,63 @@ const certifications = [
   }
 ];
 
-// Pure JavaScript Canvas Procedural "Unknown" Pixel-Art Avatar (Zero Image Assets)
-const UNKNOWN_SILHOUETTE = [
-  "........................",
-  ".bb..................bb.",
-  ".b....................b.",
-  "........kkkkkkkk........",
-  ".......kbbkkkkkkk.......",
-  "......kbkkkkkkkkkk......",
-  "......kbkkkkkkkkkk......",
-  "......kbkkkkkkkkkk......",
-  "......kbkkkkkkkkkk......",
-  "......kbkkkkkkkkkk......",
-  "......kbkkkkkkkkkk......",
-  ".......kbkkkkkkkk.......",
-  "........kkkkkkkk........",
-  ".........kkkkkk.........",
-  "......kkkkkkkkkkkk......",
-  "....kkbbkkkkkkkkkkkk....",
-  "...kbbkkkkkkkkkkkkkkk...",
-  "..kbkkkkkkkkkkkkkkkkkk..",
-  "..kbkkkkkddddddkkkkkkk..",
-  "..kbkkkkddddddddkkkkkk..",
-  "..kbkkkkddddddddkkkkkk..",
-  "..kbkkkkddddddddkkkkkk..",
-  "..kbkkkkddddddddkkkkkk..",
-  "..kkkkkkkkkkkkkkkkkkkk.."
-];
-
-const UNKNOWN_QMARK = [
-  [10, 5], [11, 5], [12, 5], [13, 5],
-  [9, 6], [10, 6], [13, 6], [14, 6],
-  [13, 7], [14, 7],
-  [11, 8], [12, 8], [13, 8],
-  [11, 9], [12, 9],
-  [11, 11], [12, 11]
-];
-
-const AVATAR_PALETTE = {
-  k: "#000000",
-  d: "#18181B",
-  b: "#2563EB"
-};
-
-function UnknownAvatarCanvas({ alt }) {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const grid = 24;
-    const cell = 11;
-    canvas.width = grid * cell;
-    canvas.height = grid * cell;
-    ctx.imageSmoothingEnabled = false;
-
-    const reducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-    const drawFrame = (tick) => {
-      // Neutral drafting paper background
-      ctx.fillStyle = "#F4F4F0";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Subtle pixel drafting dot-grid
-      ctx.fillStyle = "#DCDCD2";
-      for (let y = 0; y < grid; y += 2) {
-        for (let x = 0; x < grid; x += 2) {
-          ctx.fillRect(x * cell + 4, y * cell + 4, 2, 2);
-        }
-      }
-
-      // Draw pixel silhouette
-      for (let y = 0; y < UNKNOWN_SILHOUETTE.length; y++) {
-        const row = UNKNOWN_SILHOUETTE[y];
-        for (let x = 0; x < row.length; x++) {
-          const ch = row[x];
-          if (AVATAR_PALETTE[ch]) {
-            ctx.fillStyle = AVATAR_PALETTE[ch];
-            ctx.fillRect(x * cell, y * cell, cell, cell);
-          }
-        }
-      }
-
-      // Subtle animated 1px horizontal glitch pulse every ~4s
-      const glitchPhase = !reducedMotion && tick % 48 === 0;
-      const qOffsetX = glitchPhase ? 1 : 0;
-
-      // Hard Signal Orange drop shadow under "?"
-      ctx.fillStyle = "#FF4D00";
-      for (const [qx, qy] of UNKNOWN_QMARK) {
-        ctx.fillRect((qx + qOffsetX) * cell + 3, qy * cell + 3, cell, cell);
-      }
-
-      // Bold Amber Gold "?" emblem
-      ctx.fillStyle = "#FACC15";
-      for (const [qx, qy] of UNKNOWN_QMARK) {
-        ctx.fillRect((qx + qOffsetX) * cell, qy * cell, cell, cell);
-      }
-
-      // Small blinking Signal Orange status indicator in top-right viewfinder
-      const blinkOn = reducedMotion || Math.floor(tick / 8) % 2 === 0;
-      ctx.fillStyle = blinkOn ? "#FF4D00" : "#000000";
-      ctx.fillRect(20 * cell, 2 * cell, cell, cell);
-
-      // Subtle chest accent bar (Cobalt + Gold)
-      ctx.fillStyle = "#2563EB";
-      ctx.fillRect(15 * cell, 19 * cell, cell * 2, cell);
-      ctx.fillStyle = "#FACC15";
-      ctx.fillRect(17 * cell, 19 * cell, cell, cell);
-
-      // Sweeping translucent scanline band
-      if (!reducedMotion) {
-        const scanY = ((tick * 4) % (canvas.height + 44)) - 22;
-        ctx.fillStyle = "rgba(37, 99, 235, 0.12)";
-        ctx.fillRect(0, scanY, canvas.width, 10);
-      }
-    };
-
-    let tick = 0;
-    drawFrame(tick);
-    if (reducedMotion) return undefined;
-
-    const timer = setInterval(() => {
-      tick += 1;
-      drawFrame(tick);
-    }, 100);
-
-    return () => clearInterval(timer);
-  }, []);
-
+// Stylized Neo-Brutalist Portrait Avatar
+function ProfileAvatar({ src, alt }) {
   return (
-    <div className="relative w-full h-full bg-[#F4F4F0]">
-      <canvas
-        ref={canvasRef}
-        role="img"
-        aria-label={alt}
-        className="w-full h-full object-cover pixel-canvas block"
+    <div className="relative w-full h-full bg-[#2563EB]">
+      <img
+        src={src}
+        alt={alt}
+        className="w-full h-full object-cover object-top block"
       />
     </div>
+  );
+}
+
+// Neo-Brutalist Browser-Framed Project Preview
+function ProjectPreviewFrame({ src, title, liveUrl }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (!src || failed) return null;
+
+  const displayHost = liveUrl
+    ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : title;
+
+  return (
+    <a
+      href={liveUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="group block border-2 border-[#000000] shadow-[4px_4px_0_#000000] bg-[#000000] overflow-hidden"
+    >
+      <div className="bg-[#000000] text-[#FFFFFF] px-2.5 py-1.5 flex items-center justify-between gap-2 border-b-2 border-[#000000]">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="w-2 h-2 bg-[#FF4D00] inline-block" />
+          <span className="w-2 h-2 bg-[#FACC15] inline-block" />
+          <span className="w-2 h-2 bg-[#60A5FA] inline-block" />
+        </div>
+        <span className="font-mono text-[9px] sm:text-[10px] text-[#F4F4F0] truncate">
+          {displayHost}
+        </span>
+        <span className="font-mono text-[9px] sm:text-[10px] font-bold text-[#FACC15] shrink-0 group-hover:underline">
+          OPEN ↗
+        </span>
+      </div>
+      <div className="aspect-[16/9] w-full bg-[#18181B] overflow-hidden">
+        <img
+          src={src}
+          alt={`${title} preview`}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </div>
+    </a>
   );
 }
 
@@ -569,6 +476,15 @@ function GitHubContributionGraph({ username }) {
       if (!firstValid) return;
       const m = Number(firstValid.date.split("-")[1]) - 1;
       if (m !== lastMonth) {
+        // Avoid printing a truncated leading partial month at col 0 if next month starts within 2 columns
+        if (colIdx === 0 && weeks[2]) {
+          const w2Valid = weeks[2].find(Boolean);
+          const w2Month = w2Valid ? Number(w2Valid.date.split("-")[1]) - 1 : m;
+          if (w2Month !== m) {
+            lastMonth = m;
+            return;
+          }
+        }
         if (colIdx - lastCol >= 3) {
           monthLabels.push({ colIdx, label: MONTHS[m] });
           lastCol = colIdx;
@@ -744,7 +660,7 @@ function GitHubContributionGraph({ username }) {
 export default function HaekalPortfolio() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [mobileRecordTab, setMobileRecordTab] = useState("exp");
-  const [copied, setCopied] = useState(false);
+  const [copiedSource, setCopiedSource] = useState(null);
   const [wibTime, setWibTime] = useState("");
 
   useEffect(() => {
@@ -764,10 +680,12 @@ export default function HaekalPortfolio() {
 
   const activeProject = projects[selectedIdx];
 
-  const copyEmail = () => {
+  const copyEmail = (source) => {
     navigator.clipboard?.writeText(profile.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopiedSource(source);
+    setTimeout(() => {
+      setCopiedSource((curr) => (curr === source ? null : curr));
+    }, 2000);
   };
 
   const scrollTo = (id) => {
@@ -808,10 +726,10 @@ export default function HaekalPortfolio() {
             </nav>
 
             <button
-              onClick={copyEmail}
+              onClick={() => copyEmail("header-mobile")}
               className="bg-[#000000] active:bg-[#2563EB] text-[#FACC15] border-l-2 border-[#000000] px-2.5 py-2 font-mono text-[10px] font-bold shrink-0 cursor-pointer"
             >
-              {copied ? "✓ COPIED" : "EMAIL →"}
+              {copiedSource === "header-mobile" ? "✓ COPIED" : "EMAIL →"}
             </button>
           </div>
 
@@ -842,10 +760,10 @@ export default function HaekalPortfolio() {
             </nav>
 
             <button
-              onClick={copyEmail}
+              onClick={() => copyEmail("header-desktop")}
               className="col-span-3 bg-[#000000] hover:bg-[#2563EB] text-[#FFFFFF] border-l-[3px] border-[#000000] px-4 py-3.5 font-mono text-sm font-bold tracking-wide cursor-pointer transition-colors"
             >
-              {copied ? "✓ COPIED" : "LET'S TALK →"}
+              {copiedSource === "header-desktop" ? "✓ COPIED" : "LET'S TALK →"}
             </button>
           </div>
         </header>
@@ -871,7 +789,7 @@ export default function HaekalPortfolio() {
               <div className="relative w-[82px] h-[82px] shrink-0">
                 <div className="absolute -top-1 -right-1 w-full h-full bg-[#FACC15] border-2 border-[#000000]" />
                 <div className="relative w-full h-full border-2 border-[#000000] shadow-[2px_2px_0_#000000] overflow-hidden">
-                  <UnknownAvatarCanvas alt={`${profile.name} — Unknown Avatar`} />
+                  <ProfileAvatar src={profile.avatar} alt={profile.name} />
                 </div>
               </div>
 
@@ -926,11 +844,11 @@ export default function HaekalPortfolio() {
             <div className="relative mx-auto w-full max-w-[264px]">
               <div className="absolute -top-2.5 -right-2.5 w-full h-60 bg-[#FACC15] border-2 border-[#000000]" />
               <div className="relative h-60 border-2 border-[#000000] shadow-[4px_4px_0_#000000] overflow-hidden">
-                <UnknownAvatarCanvas alt={`${profile.name} — Unknown Avatar`} />
+                <ProfileAvatar src={profile.avatar} alt={profile.name} />
               </div>
               <div className="relative -mt-6 -ml-2 bg-[#000000] text-[#FFFFFF] border-2 border-[#000000] shadow-[4px_4px_0_#FF4D00] p-3 font-mono text-[11px] leading-relaxed">
                 <p className="text-[#FACC15] font-bold">&gt; haekal --profile</p>
-                <p>focus: [&apos;Web Apps&apos;, &apos;APIs&apos;, &apos;Clean Code&apos;]</p>
+                <p>focus: [&apos;Web Apps&apos;, &apos;3D / Three.js&apos;, &apos;APIs&apos;]</p>
                 <p>base: &apos;Bandung, Indonesia&apos;</p>
               </div>
             </div>
@@ -984,38 +902,67 @@ export default function HaekalPortfolio() {
         </section>
 
         {/* =================================================================
-            3. AUTO-SLIDING TECH STACK (INLINE SINGLE-STRIP ON MOBILE, 12-COL ON DESKTOP)
+            3. TECH STACK — CORE STACK GRID + ALSO WORKED WITH MARQUEE
         ================================================================= */}
         <section
           id="stack"
-          className="scroll-mt-14 flex md:grid md:grid-cols-12 items-stretch border-b-[2.5px] sm:border-b-[3px] border-[#000000]"
+          className="scroll-mt-14 border-b-[2.5px] sm:border-b-[3px] border-[#000000]"
         >
-          <div className="bg-[#000000] text-[#FACC15] border-r-2 md:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-1.5 sm:py-4 flex flex-col justify-center md:justify-between items-start shrink-0 md:col-span-2">
-            <span className="font-mono text-[10px] sm:text-xs font-bold tracking-wider uppercase leading-tight">
-              STACK
-            </span>
-            <span className="font-mono text-[9px] sm:text-[10px] text-[#FFFFFF] leading-tight">
-              {slidingSkills.length} ⇄
-            </span>
-          </div>
+          {/* Row 1: Core Stack (Primary Specialization) */}
+          <div className="flex flex-col md:grid md:grid-cols-12 items-stretch border-b-2 border-[#000000]">
+            <div className="bg-[#FACC15] text-[#000000] border-b-2 md:border-b-0 md:border-r-[3px] border-[#000000] px-3 sm:px-4 py-2 sm:py-4 flex flex-row md:flex-col justify-between items-center md:items-start md:col-span-2">
+              <span className="font-mono text-[10px] sm:text-xs font-bold tracking-wider uppercase leading-tight">
+                ● CORE STACK
+              </span>
+              <span className="font-mono text-[9px] sm:text-[10px] font-bold bg-[#000000] text-[#FACC15] px-1.5 py-0.5 leading-tight">
+                {coreSkills.length} PRIMARY
+              </span>
+            </div>
 
-          <div className="flex-1 md:col-span-10 bg-[#FFFFFF] py-1.5 sm:py-4 overflow-hidden flex items-center min-w-0">
-            <div className="skills-marquee-track">
-              {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center gap-2 sm:gap-4 pr-2 sm:pr-4">
-                  {slidingSkills.map((sk) => (
-                    <div
-                      key={`${dup}-${sk.name}`}
-                      className="flex items-center gap-1.5 sm:gap-2.5 border-2 border-[#000000] bg-[#F4F4F0] px-2 sm:px-3 py-1 sm:py-2 shadow-[2px_2px_0_#000000] sm:shadow-[3px_3px_0_#000000] shrink-0"
-                    >
-                      <SkillLogo logo={sk.logo} name={sk.name} code={sk.code} />
-                      <span className="font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
-                        {sk.name}
-                      </span>
-                    </div>
-                  ))}
+            <div className="md:col-span-10 bg-[#F4F4F0] p-2.5 sm:p-4 flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+              {coreSkills.map((sk) => (
+                <div
+                  key={sk.name}
+                  className="flex items-center gap-1.5 sm:gap-2 border-2 border-[#000000] bg-[#FFFFFF] px-2 sm:px-3 py-1 sm:py-1.5 shadow-[2px_2px_0_#000000] sm:shadow-[3px_3px_0_#000000]"
+                >
+                  <SkillLogo logo={sk.logo} name={sk.name} code={sk.code} />
+                  <span className="font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
+                    {sk.name}
+                  </span>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Row 2: Also Experienced In (Auto-Sliding Marquee) */}
+          <div className="flex md:grid md:grid-cols-12 items-stretch">
+            <div className="bg-[#000000] text-[#FACC15] border-r-2 md:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-1.5 sm:py-3.5 flex flex-col justify-center md:justify-between items-start shrink-0 md:col-span-2">
+              <span className="font-mono text-[9px] sm:text-[11px] font-bold tracking-wider uppercase leading-tight">
+                ALSO USED
+              </span>
+              <span className="font-mono text-[9px] sm:text-[10px] text-[#FFFFFF] leading-tight">
+                {supportingSkills.length} ⇄
+              </span>
+            </div>
+
+            <div className="flex-1 md:col-span-10 bg-[#FFFFFF] py-1.5 sm:py-3.5 overflow-hidden flex items-center min-w-0">
+              <div className="skills-marquee-track">
+                {[0, 1].map((dup) => (
+                  <div key={dup} className="flex items-center gap-2 sm:gap-3.5 pr-2 sm:pr-3.5">
+                    {supportingSkills.map((sk) => (
+                      <div
+                        key={`${dup}-${sk.name}`}
+                        className="flex items-center gap-1.5 sm:gap-2 border-2 border-[#000000] bg-[#F4F4F0] px-2 sm:px-2.5 py-1 sm:py-1.5 shadow-[2px_2px_0_#000000] shrink-0"
+                      >
+                        <SkillLogo logo={sk.logo} name={sk.name} code={sk.code} />
+                        <span className="font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
+                          {sk.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -1117,6 +1064,12 @@ export default function HaekalPortfolio() {
                       </p>
                     </div>
                   </div>
+
+                  <ProjectPreviewFrame
+                    src={activeProject.preview}
+                    title={activeProject.title}
+                    liveUrl={activeProject.live}
+                  />
 
                   <p className="text-[11px] sm:text-base text-[#333333] leading-snug sm:leading-relaxed">
                     {activeProject.description}
@@ -1263,10 +1216,10 @@ export default function HaekalPortfolio() {
                     <span className="font-mono text-[9px] font-bold text-[#333333] block">
                       {cert.issuer}
                     </span>
-                    <p className="font-display font-extrabold text-xs truncate">
+                    <p className="font-display font-extrabold text-xs">
                       {cert.title}
                     </p>
-                    <p className="font-mono text-[9px] text-[#333333] truncate">
+                    <p className="font-mono text-[9px] text-[#333333] leading-snug mt-0.5">
                       {cert.scope}
                     </p>
                   </div>
@@ -1394,10 +1347,10 @@ export default function HaekalPortfolio() {
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3 w-full md:w-auto shrink-0">
             <button
-              onClick={copyEmail}
-              className="brutal-btn bg-[#FACC15] text-[#000000] font-mono text-[10px] sm:text-xs uppercase px-2.5 sm:px-5 py-2 sm:py-3 text-center cursor-pointer"
+              onClick={() => copyEmail("contact")}
+              className="brutal-btn bg-[#FACC15] text-[#000000] font-mono text-[10px] sm:text-xs uppercase px-2.5 sm:px-5 py-2 sm:py-3 text-center cursor-pointer col-span-2 sm:col-span-1"
             >
-              {copied ? (
+              {copiedSource === "contact" ? (
                 "✓ COPIED!"
               ) : (
                 <>
@@ -1412,6 +1365,14 @@ export default function HaekalPortfolio() {
             >
               SEND MAIL ↗
             </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="brutal-btn bg-[#60A5FA] text-[#000000] font-mono text-[10px] sm:text-xs uppercase px-2.5 sm:px-4 py-2 sm:py-3 text-center"
+            >
+              LINKEDIN ↗
+            </a>
           </div>
         </section>
 
@@ -1419,7 +1380,7 @@ export default function HaekalPortfolio() {
             8. FOOTER BAR
         ================================================================= */}
         <footer className="grid grid-cols-12 items-center bg-[#FFFFFF]">
-          <div className="col-span-5 sm:col-span-4 bg-[#FACC15] border-r-2 sm:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-2 sm:py-3 font-mono text-[10px] sm:text-xs font-bold truncate">
+          <div className="col-span-4 bg-[#FACC15] border-r-2 sm:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-2 sm:py-3 font-mono text-[10px] sm:text-xs font-bold truncate">
              {profile.brand}
           </div>
 
@@ -1427,14 +1388,22 @@ export default function HaekalPortfolio() {
             © {new Date().getFullYear()} {profile.name}
           </div>
 
-          <div className="col-span-7 sm:col-span-4 sm:border-l-[3px] border-[#000000] px-2.5 sm:px-4 py-1.5 sm:py-2 flex justify-end">
+          <div className="col-span-8 sm:col-span-4 sm:border-l-[3px] border-[#000000] px-2 sm:px-4 py-1.5 sm:py-2 flex items-center justify-end gap-1.5 sm:gap-2">
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="brutal-btn bg-[#60A5FA] hover:bg-[#93C5FD] px-2 sm:px-3 py-1 font-mono text-[10px] sm:text-xs"
+            >
+              LinkedIn ↗
+            </a>
             <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="brutal-btn bg-[#F4F4F0] hover:bg-[#60A5FA] px-2 sm:px-3 py-1 font-mono text-[10px] sm:text-xs"
+              className="brutal-btn bg-[#F4F4F0] hover:bg-[#FACC15] px-2 sm:px-3 py-1 font-mono text-[10px] sm:text-xs"
             >
-              GitHub {profile.handle} ↗
+              GitHub ↗
             </a>
           </div>
         </footer>
