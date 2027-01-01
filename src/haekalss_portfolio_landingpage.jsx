@@ -1130,8 +1130,9 @@ export default function HaekalPortfolio() {
                - MOBILE (< lg): COMPACT SEGMENTED TABS (EXPERIENCE | EDUCATION & CERTS)
                - DESKTOP (lg+): SIDE-BY-SIDE 7/5 COLUMNS
         ================================================================= */}
+        <div id="experience" className="scroll-mt-14">
         {/* MOBILE TABBED EXPERIENCE + CERTS (< lg) */}
-        <section id="experience" className="lg:hidden scroll-mt-14 border-b-[2.5px] border-[#000000]">
+        <section className="lg:hidden border-b-[2.5px] border-[#000000]">
           <div className="grid grid-cols-2 border-b-2 border-[#000000] divide-x-2 divide-[#000000] font-mono text-[10px] font-bold">
             <button
               onClick={() => setMobileRecordTab("exp")}
@@ -1319,6 +1320,7 @@ export default function HaekalPortfolio() {
             </div>
           </aside>
         </section>
+        </div>
 
         {/* =================================================================
             6. REAL-TIME GITHUB ACTIVITY (SIGNAL ORANGE + WHITE MATRIX)
@@ -1375,7 +1377,7 @@ export default function HaekalPortfolio() {
             8. FOOTER BAR
         ================================================================= */}
         <footer className="grid grid-cols-12 items-center bg-[#FFFFFF]">
-          <div className="col-span-4 bg-[#FACC15] border-r-2 sm:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-2 sm:py-3 font-mono text-[10px] sm:text-xs font-bold truncate">
+          <div className="col-span-5 sm:col-span-4 bg-[#FACC15] border-r-2 sm:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-2 sm:py-3 font-mono text-[10px] sm:text-xs font-bold truncate">
              {profile.brand}
           </div>
 
@@ -1383,22 +1385,14 @@ export default function HaekalPortfolio() {
             © {new Date().getFullYear()} {profile.name}
           </div>
 
-          <div className="col-span-8 sm:col-span-4 sm:border-l-[3px] border-[#000000] px-2 sm:px-4 py-1.5 sm:py-2 flex items-center justify-end gap-1.5 sm:gap-2">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="brutal-btn bg-[#60A5FA] hover:bg-[#93C5FD] px-2 sm:px-3 py-1 font-mono text-[10px] sm:text-xs"
-            >
-              LinkedIn ↗
-            </a>
+          <div className="col-span-7 sm:col-span-4 sm:border-l-[3px] border-[#000000] px-2.5 sm:px-4 py-1.5 sm:py-2 flex justify-end">
             <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="brutal-btn bg-[#F4F4F0] hover:bg-[#FACC15] px-2 sm:px-3 py-1 font-mono text-[10px] sm:text-xs"
+              className="brutal-btn bg-[#F4F4F0] hover:bg-[#60A5FA] px-2 sm:px-3 py-1 font-mono text-[10px] sm:text-xs"
             >
-              GitHub ↗
+              GitHub {profile.handle} ↗
             </a>
           </div>
         </footer>
