@@ -19,17 +19,12 @@ const profile = {
   resume: "/cv-muhamad-haekal-syukur.pdf"
 };
 
-// Core Stack (Primary Technologies)
+// Core Stack (8 Primary Technologies — aligns cleanly into 4x2 desktop / 2x4 mobile)
 const coreSkills = [
   {
-    name: "TypeScript",
+    name: "TypeScript / JS",
     code: "TS",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
-  },
-  {
-    name: "JavaScript",
-    code: "JS",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
   },
   {
     name: "Next.js",
@@ -902,14 +897,14 @@ export default function HaekalPortfolio() {
         </section>
 
         {/* =================================================================
-            3. TECH STACK — CORE STACK GRID + ALSO WORKED WITH MARQUEE
+            3. TECH STACK — FLUSH 4x2 CORE GRID + SLIM ALSO USED MARQUEE
         ================================================================= */}
         <section
           id="stack"
           className="scroll-mt-14 border-b-[2.5px] sm:border-b-[3px] border-[#000000]"
         >
-          {/* Row 1: Core Stack (Primary Specialization) */}
-          <div className="flex flex-col md:grid md:grid-cols-12 items-stretch border-b-2 border-[#000000]">
+          {/* Row 1: Core Stack (Flush 4x2 Desktop / 2x4 Mobile Bento Grid) */}
+          <div className="flex flex-col md:grid md:grid-cols-12 items-stretch border-b-2 sm:border-b-[3px] border-[#000000]">
             <div className="bg-[#FACC15] text-[#000000] border-b-2 md:border-b-0 md:border-r-[3px] border-[#000000] px-3 sm:px-4 py-2 sm:py-4 flex flex-row md:flex-col justify-between items-center md:items-start md:col-span-2">
               <span className="font-mono text-[10px] sm:text-xs font-bold tracking-wider uppercase leading-tight">
                 ● CORE STACK
@@ -919,14 +914,14 @@ export default function HaekalPortfolio() {
               </span>
             </div>
 
-            <div className="md:col-span-10 bg-[#F4F4F0] p-2.5 sm:p-4 flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+            <div className="md:col-span-10 grid grid-cols-2 md:grid-cols-4 gap-[2px] bg-[#000000]">
               {coreSkills.map((sk) => (
                 <div
                   key={sk.name}
-                  className="flex items-center gap-1.5 sm:gap-2 border-2 border-[#000000] bg-[#FFFFFF] px-2 sm:px-3 py-1 sm:py-1.5 shadow-[2px_2px_0_#000000] sm:shadow-[3px_3px_0_#000000]"
+                  className="flex items-center gap-2 sm:gap-2.5 bg-[#FFFFFF] hover:bg-[#F4F4F0] px-3 sm:px-4 py-2.5 sm:py-3.5 transition-colors"
                 >
                   <SkillLogo logo={sk.logo} name={sk.name} code={sk.code} />
-                  <span className="font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
+                  <span className="font-mono text-[11px] sm:text-xs font-bold truncate">
                     {sk.name}
                   </span>
                 </div>
@@ -934,9 +929,9 @@ export default function HaekalPortfolio() {
             </div>
           </div>
 
-          {/* Row 2: Also Experienced In (Auto-Sliding Marquee) */}
+          {/* Row 2: Also Used (Slim Auto-Sliding Marquee) */}
           <div className="flex md:grid md:grid-cols-12 items-stretch">
-            <div className="bg-[#000000] text-[#FACC15] border-r-2 md:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-1.5 sm:py-3.5 flex flex-col justify-center md:justify-between items-start shrink-0 md:col-span-2">
+            <div className="bg-[#000000] text-[#FACC15] border-r-2 md:border-r-[3px] border-[#000000] px-2.5 sm:px-4 py-2 sm:py-3 flex flex-col justify-center md:justify-between items-start shrink-0 md:col-span-2">
               <span className="font-mono text-[9px] sm:text-[11px] font-bold tracking-wider uppercase leading-tight">
                 ALSO USED
               </span>
@@ -945,14 +940,14 @@ export default function HaekalPortfolio() {
               </span>
             </div>
 
-            <div className="flex-1 md:col-span-10 bg-[#FFFFFF] py-1.5 sm:py-3.5 overflow-hidden flex items-center min-w-0">
+            <div className="flex-1 md:col-span-10 bg-[#F4F4F0] py-2 sm:py-3 overflow-hidden flex items-center min-w-0">
               <div className="skills-marquee-track">
                 {[0, 1].map((dup) => (
-                  <div key={dup} className="flex items-center gap-2 sm:gap-3.5 pr-2 sm:pr-3.5">
+                  <div key={dup} className="flex items-center gap-2 sm:gap-3 pr-2 sm:pr-3">
                     {supportingSkills.map((sk) => (
                       <div
                         key={`${dup}-${sk.name}`}
-                        className="flex items-center gap-1.5 sm:gap-2 border-2 border-[#000000] bg-[#F4F4F0] px-2 sm:px-2.5 py-1 sm:py-1.5 shadow-[2px_2px_0_#000000] shrink-0"
+                        className="flex items-center gap-1.5 sm:gap-2 border-2 border-[#000000] bg-[#FFFFFF] px-2 sm:px-2.5 py-1 shrink-0"
                       >
                         <SkillLogo logo={sk.logo} name={sk.name} code={sk.code} />
                         <span className="font-mono text-[10px] sm:text-xs font-bold whitespace-nowrap">
