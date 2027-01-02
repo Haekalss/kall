@@ -259,7 +259,7 @@ const experiences = [
   {
     role: "Full-Stack Developer Intern",
     org: "Diskominfo Jabar",
-    badge: "OCT – DEC 2026",
+    badge: "OCT 2026 – JAN 2027",
     active: false,
     desc: "Continued development of unfinished modules on an internal government web application using Next.js and Laravel. Refactored messy legacy code structures, revamped UI/UX, built a new login portal, handled Vercel & Railway deployments, and managed Git PR workflows for a 10+ member team."
   },
