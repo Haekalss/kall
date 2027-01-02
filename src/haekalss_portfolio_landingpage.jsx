@@ -162,7 +162,7 @@ const projects = [
     accentBg: "bg-[#FACC15]",
     tagline: "Universal Process-Level Energy & Static Code Quality Profiler",
     description:
-      "Built in Pure Native Rust (v1.9.2) as a zero-dependency standalone binary. Isolates active CPU kernel execution time (Windows NT GetProcessTimes & Linux /proc/[PID]/stat) from network and I/O wait bias, while inspecting Cyclomatic Complexity and Maintainability Index.",
+      "Built in Pure Native Rust (v1.9.3) as a zero-dependency standalone binary. Isolates active CPU kernel execution time (Windows NT GetProcessTimes & Linux /proc/[PID]/stat) from network and I/O wait bias, while inspecting Cyclomatic Complexity and Maintainability Index.",
     highlights: [
       "Zero external runtime dependencies with sub-millisecond CLI dispatch",
       "Kernel-level CPU time isolation eliminating database/network wait noise",
