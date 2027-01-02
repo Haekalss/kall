@@ -279,6 +279,16 @@ const experiences = [
   }
 ];
 
+const publications = [
+  {
+    title: "Step-by-Step Membuat Website Rute Angkot",
+    role: "First Author",
+    publisher: "Minhaj Pustaka • 2026",
+    isbn: "ISBN 978-634-7597-57-1",
+    url: "https://minhajpustaka.id/product/step-by-step-membuat-website-rute-angkot/"
+  }
+];
+
 const certifications = [
   {
     title: "Learn Go (Golang) Course",
@@ -1152,7 +1162,7 @@ export default function HaekalPortfolio() {
                   : "bg-[#F4F4F0] text-[#000000]"
               }`}
             >
-              ◆ EDU &amp; CERTS ({certifications.length + 1})
+              ◆ CREDENTIALS ({certifications.length + publications.length + 1})
             </button>
           </div>
 
@@ -1199,6 +1209,31 @@ export default function HaekalPortfolio() {
                   GPA 3.65
                 </span>
               </div>
+
+              {publications.map((pub) => (
+                <a
+                  key={pub.isbn}
+                  href={pub.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-2 border-[#000000] bg-[#FFFFFF] active:bg-[#60A5FA] p-2.5 flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <span className="font-mono text-[9px] font-bold text-[#FF4D00] block">
+                      PUBLISHED BOOK • {pub.isbn}
+                    </span>
+                    <p className="font-display font-extrabold text-xs leading-snug">
+                      {pub.title}
+                    </p>
+                    <p className="font-mono text-[9px] text-[#333333] mt-0.5">
+                      {pub.role} • {pub.publisher}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[9px] font-bold bg-[#000000] text-[#FACC15] border border-[#000000] px-1.5 py-1 shrink-0">
+                    BOOK ↗
+                  </span>
+                </a>
+              ))}
 
               {certifications.map((cert) => (
                 <a
@@ -1280,10 +1315,10 @@ export default function HaekalPortfolio() {
             <div className="space-y-4">
               <div>
                 <span className="font-mono text-[11px] font-bold uppercase">
-                  ACCREDITATIONS
+                  EDUCATION • PUBLICATION • CERTS
                 </span>
                 <h2 className="font-display font-extrabold text-2xl uppercase">
-                  EDUCATION &amp; CERTS
+                  CREDENTIALS
                 </h2>
               </div>
 
@@ -1296,6 +1331,29 @@ export default function HaekalPortfolio() {
                   D4 Informatics Engineering
                 </p>
               </div>
+
+              {publications.map((pub) => (
+                <a
+                  key={pub.isbn}
+                  href={pub.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="brutal-card-sm block bg-[#FFFFFF] hover:bg-[#60A5FA] p-4 transition-colors group"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] font-bold">
+                    <span className="text-[#FF4D00] group-hover:text-[#000000]">
+                      PUBLISHED BOOK • {pub.isbn}
+                    </span>
+                    <span>VIEW BOOK ↗</span>
+                  </div>
+                  <p className="font-display font-extrabold text-base mt-1 leading-snug">
+                    {pub.title}
+                  </p>
+                  <p className="font-mono text-[11px] text-[#333333] mt-0.5">
+                    {pub.role} • {pub.publisher}
+                  </p>
+                </a>
+              ))}
 
               {certifications.map((cert) => (
                 <a
